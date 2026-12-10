@@ -7,28 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Worst Website in the world by the best guy in the world</title>
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    #lyrics {
-      background: black;
-      color: lime;
-      text-align: center;
-      font-family: Arial;
-      padding: 15px;
-      margin-top: 20px;
-    }
-
-    #previous, #next {
-      color: green;
-      font-size: 17px;
-    }
-
-    #current {
-      color: lime;
-      font-size: 24px;
-      font-weight: bold;
-    }
-  </style>
 </head>
 
 <body>
@@ -54,10 +32,26 @@
   <p id="next"></p>
 </div>
 
+<div class="visualizer">
+
+  <img class="main-picture" src="picture.png" alt="Nevada artwork">
+
+  <div class="orbit-lyrics">
+    <span style="--x: 0px; --y: -285px;">Every night</span>
+    <span style="--x: 210px; --y: -200px;">Lost in Nevada</span>
+    <span style="--x: 285px; --y: 0px;">I should leave</span>
+    <span style="--x: 210px; --y: 200px;">Wantin' to cry</span>
+    <span style="--x: 0px; --y: 285px;">Lock 'em in a bottle</span>
+    <span style="--x: -210px; --y: 200px;">Somewhere lost</span>
+    <span style="--x: -285px; --y: 0px;">Every night</span>
+    <span style="--x: -210px; --y: -200px;">I should be alright</span>
+  </div>
+
+</div>
+
 <script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
-
 let player;
 
 let lyrics = [
@@ -133,31 +127,7 @@ function updateLyrics() {
     index >= 0 && index < lyrics.length - 1
       ? lyrics[index + 1][1] : "";
 }
-
 </script>
 
-<div class="visualizer">
-  <div class="neon-frame">
-    <img src="picture.png" alt="Nevada artwork">
-  </div>
-
-  <div class="orbit-lyrics">
-    <span style="--x: 0px; --y: -180px;">Every night</span>
-    <span style="--x: 150px; --y: -100px;">Lost in Nevada</span>
-    <span style="--x: 180px; --y: 20px;">I should leave</span>
-    <span style="--x: 120px; --y: 145px;">Wantin' to cry</span>
-    <span style="--x: -100px; --y: 155px;">Lock 'em in a bottle</span>
-    <span style="--x: -170px; --y: 30px;">Somewhere lost</span>
-    <span style="--x: -140px; --y: -110px;">Every night</span>
-  </div>
-</div>
-
-
-
-  
 </body>
 </html>
-
-
-
-
