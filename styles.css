@@ -92,3 +92,61 @@ div {
   to { margin-top: 8px; }
 }
 
+
+
+.visualizer {
+  position: fixed;
+  right: 8%;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.neon-frame {
+  position: absolute;
+  inset: 25px;
+  padding: 5px;
+  border-radius: 12px;
+  background: linear-gradient(45deg, red, purple, blue, cyan, lime, red);
+  background-size: 400% 400%;
+  animation: colors 4s linear infinite, bass 0.7s infinite ease-in-out;
+}
+
+.neon-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.orbit-lyrics span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translate(var(--x), var(--y));
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-shadow: 0 0 8px cyan, 0 0 15px purple;
+  animation: lyricBounce 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes colors {
+  from { background-position: 0% 50%; }
+  to { background-position: 400% 50%; }
+}
+
+@keyframes bass {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.07; }
+}
+
+@keyframes lyricBounce {
+  from { translate: 0 0; }
+  to { translate: 0 -12px; }
+}
+
