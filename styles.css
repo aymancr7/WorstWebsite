@@ -1,46 +1,106 @@
 
-.visualizer {
+h1 {
+  color: blue;
+  font-size: 30px;
+}
+
+p {
+  color: green;
+  font-size: 20px;
+}
+
+/* Original website animation */
+.color-box {
+  width: 200px;
+  height: 100px;
+  background-color: red;
   position: relative;
-  width: 700px;
-  height: 700px;
-  margin: 100px auto;
-  background: #0b0b14;  
+  animation: myAnimation 4s infinite;
+}
+
+@keyframes myAnimation {
+  0%   { background-color: red; left: 0px; top: 0px; }
+  25%  { background-color: yellow; left: 200px; top: 0px; }
+  50%  { background-color: blue; left: 200px; top: 200px; }
+  75%  { background-color: green; left: 0px; top: 200px; }
+  100% { background-color: red; left: 0px; top: 0px; }
+}
+
+/* Song lyrics */
+#lyrics {
+  background: black;
+  color: lime;
+  text-align: center;
+  font-family: Arial;
+  padding: 15px;
+  margin-top: 20px;
+  max-width: 350px;
+}
+
+#previous, #next {
+  color: green;
+  font-size: 17px;
+}
+
+#current {
+  color: lime;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Picture on the right */
+.visualizer {
+  position: fixed;
+  right: 3%;
+  top: 50%;
+  width: min(48vw, 650px);
+  height: min(48vw, 650px);
+  transform: translateY(-50%);
+  z-index: 10;
 }
 
 .main-picture {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 300px;
-  transform: translate(-50%, -50%);
-  z-index: 1;
+  width: 75%;
+  height: 75%;
+  top: 12.5%;
+  left: 12.5%;
+  object-fit: contain;
 }
 
-
-.orbit-lyrics {
-  position: absolute;
-  inset: 0;
-  animation: orbit 30s linear infinite;
-}
-
+/* Orbiting lyrics */
 .orbit-lyrics span {
   position: absolute;
   top: 50%;
   left: 50%;
-  translate: calc(-50% + var(--x)) calc(-50% + var(--y));
+  transform: translate(-50%, -50%) translate(var(--x), var(--y));
   color: white;
+  font-size: 16px;
   font-weight: bold;
-  text-shadow: 0 0 8px #000;
   white-space: nowrap;
-  animation: keep-upright 30s linear infinite;
+  text-shadow: 0 0 8px cyan, 0 0 15px purple;
+  animation: lyricBounce 0.7s ease-in-out infinite alternate;
 }
 
-@keyframes orbit {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+@keyframes lyricBounce {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 0 -15px;
+  }
 }
 
-@keyframes keep-upright {
-  from { rotate: 0deg; }
-  to   { rotate: -360deg; }
+/* Smaller screens */
+@media (max-width: 900px) {
+  .visualizer {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 90vw;
+    height: 90vw;
+    margin: 40px auto;
+  }
 }
