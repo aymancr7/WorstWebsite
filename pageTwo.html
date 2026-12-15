@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -43,7 +42,7 @@
     .ring-wrap {
       width: 100%;
       overflow: hidden;
-      margin-top: 40px;
+      margin-top: 10px;
     }
 
     .ring {
@@ -128,6 +127,16 @@
 <a href="index.html">Page one</a>
 <a href="pageThree.html">Page three</a>
 
+<!-- Spinning pictures, moved to the top -->
+<div class="ring-wrap">
+  <div class="ring">
+    <img style="--a: 0deg;" src="https://i.pinimg.com/474x/94/c9/68/94c968831fbb1bcaa42ef5acebafe155.jpg" alt="Picture 1">
+    <img style="--a: 90deg;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzxfsokRsxP4JVYxH-ovPxcpHqI51vIat85p4FMvhV1PELoauuAybgqUI&s=10" alt="Picture 2">
+    <img style="--a: 180deg;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuAWH8hEGm6ocw-vj3rPdVTJec0vH7jiaDkUtSTEM8Mm3_FgadXvmZ0qLk&s=10" alt="Picture 3">
+    <img style="--a: 270deg;" src="https://www.billboard.com/wp-content/uploads/2022/10/Lil-Baby-press-credit-Kenneth-Cappello-2022-billboard-1548.jpg" alt="Picture 4">
+  </div>
+</div>
+
 <p>elit voluptas optio et omnis anim corrupti</p>
 
 <div class="color-box">
@@ -146,16 +155,6 @@
   </div>
 </div>
 
-<h2>YoungBoy Music</h2>
-
-<div id="player"></div>
-
-<div id="lyrics">
-  <p id="previous"></p>
-  <div id="current">Press play for lyrics</div>
-  <p id="next"></p>
-</div>
-
 <h2>Second Song</h2>
 
 <div id="player2"></div>
@@ -164,15 +163,6 @@
   <p id="previous2"></p>
   <div id="current2">Press play for lyrics</div>
   <p id="next2"></p>
-</div>
-
-<div class="ring-wrap">
-  <div class="ring">
-    <img style="--a: 0deg;" src="https://i.pinimg.com/474x/94/c9/68/94c968831fbb1bcaa42ef5acebafe155.jpg" alt="Picture 1">
-    <img style="--a: 90deg;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzxfsokRsxP4JVYxH-ovPxcpHqI51vIat85p4FMvhV1PELoauuAybgqUI&s=10" alt="Picture 2">
-    <img style="--a: 180deg;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuAWH8hEGm6ocw-vj3rPdVTJec0vH7jiaDkUtSTEM8Mm3_FgadXvmZ0qLk&s=10" alt="Picture 3">
-    <img style="--a: 270deg;" src="https://www.billboard.com/wp-content/uploads/2022/10/Lil-Baby-press-credit-Kenneth-Cappello-2022-billboard-1548.jpg" alt="Picture 4">
-  </div>
 </div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
@@ -215,46 +205,6 @@ box.addEventListener("click", function () {
     scoreText.innerText = "Score: " + score;
   }
 });
-
-
-/* FIRST SONG */
-
-let player;
-
-let lyrics = [
-  [13.71, "N***as dyin', fallin' stars through the night"],
-  [16.96, "And I been thinkin' 'bout you every night"],
-  [20.28, "If you happy, I know that I should be alright"],
-  [23.72, "'Cause this tragic and I can't seem for to decide"],
-  [26.43, "And I think I just, I should leave, I just"],
-  [28.89, "Should I leave it 'lone? I"],
-  [32.60, "Should I try or just? I can't lie, I just"],
-  [36.37, "I be wantin' for to cry"],
-  [39.23, "But I'm caught up with these hoes, they gon' follow"],
-  [41.70, "Ballin' like a baller blocker"],
-  [43.79, "Every time I catch my feelings, lock 'em in a bottle"],
-  [46.95, "And you probably find my heart somewhere lost in Nevada"],
-  [51.59, "Don't know who I want, you the one I want, oh"],
-  [55.68, "Never said I don't, that's that money talk, oh"],
-  [58.80, "Drunker than a skunk, it go down in the room"],
-  [61.96, "Choppas in the trunk, baby, this that slime tune"],
-  [65.25, "But I need your love like right now, baby, ooh"],
-  [68.52, "I'm not on no drugs, not right now, it's the truth"],
-  [71.71, "I apologize for you lookin' like a fool"],
-  [74.99, "I can't hold you right now, so I been holdin' on my tool"],
-  [78.14, "I don't want my ex, I don't want no bitch I had"],
-  [81.61, "I just want a chance, hopefully I make you glad"],
-  [84.73, "If you turn me down, tell the truth, I just might spazz"],
-  [87.97, "If who around laugh, I just probably bust they ass"],
-  [91.18, "And I think I just, I should leave, I just"],
-  [94.66, "Should I leave it 'lone? I"],
-  [97.88, "Should I try or just? I can't lie, I just"],
-  [101.29, "I be wantin' for to cry"],
-  [104.12, "But I'm caught up with these hoes, they gon' follow"],
-  [106.57, "Ballin' like a baller blocker"],
-  [108.68, "Every time I catch my feelings, lock 'em in a bottle"],
-  [111.79, "And you probably find my heart somewhere lost in Nevada"]
-];
 
 
 /* SECOND SONG */
@@ -316,24 +266,9 @@ let lyrics2 = [
 ];
 
 
-/* YOUTUBE PLAYERS */
+/* YOUTUBE PLAYER */
 
 function onYouTubeIframeAPIReady() {
-
-  player = new YT.Player('player', {
-    height: '200',
-    width: '300',
-    videoId: 'DD3Z_vK3VEo',
-    playerVars: {
-      controls: 1
-    },
-    events: {
-      onReady: function() {
-        setInterval(updateLyrics, 200);
-      }
-    }
-  });
-
   player2 = new YT.Player('player2', {
     height: '200',
     width: '300',
@@ -347,32 +282,6 @@ function onYouTubeIframeAPIReady() {
       }
     }
   });
-}
-
-
-/* FIRST SONG LYRICS */
-
-function updateLyrics() {
-  if (!player || !player.getCurrentTime) return;
-
-  let time = player.getCurrentTime();
-  let index = -1;
-
-  for (let i = 0; i < lyrics.length; i++) {
-    if (time >= lyrics[i][0]) {
-      index = i;
-    }
-  }
-
-  document.getElementById("previous").innerText =
-    index > 0 ? lyrics[index - 1][1] : "";
-
-  document.getElementById("current").innerText =
-    index >= 0 ? lyrics[index][1] : "Waiting for lyrics...";
-
-  document.getElementById("next").innerText =
-    index >= 0 && index < lyrics.length - 1
-      ? lyrics[index + 1][1] : "";
 }
 
 
