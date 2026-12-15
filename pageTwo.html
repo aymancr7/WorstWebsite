@@ -37,6 +37,56 @@
       padding: 8px 16px;
       cursor: pointer;
     }
+
+    /* spin */
+    .ring-wrap {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 40px;
+    }
+
+    .ring {
+      position: relative;
+      width: 560px;
+      height: 560px;
+      margin: 0 auto;
+      animation: ringSpin 25s linear infinite;
+    }
+
+    .ring img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 130px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid white;
+      box-shadow: 0 0 12px cyan, 0 0 24px purple;
+      transform: translate(-50%, -50%) rotate(var(--a)) translateY(-210px) rotate(calc(var(--a) * -1));
+      animation: picUpright 25s linear infinite;
+    }
+
+    /* Spin the whole ring counter clockwise */
+    @keyframes ringSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+
+    /* Counter spin each picture so it stays up */
+    @keyframes picUpright {
+      from { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-210px) rotate(calc(var(--a) * -1)); }
+      to   { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-210px) rotate(calc(var(--a) * -1 + 360deg)); }
+    }
+
+    /* Smaller screens */
+    @media (max-width: 600px) {
+      .ring {
+        transform-origin: center;
+        scale: 0.6;
+        margin: -110px auto;
+      }
+    }
   </style>
 </head>
 
@@ -61,6 +111,15 @@
   <div id="game-box" class="color-box">
     <p>Click me!</p>
     <p id="score">Score: 0</p>
+  </div>
+</div>
+
+<div class="ring-wrap">
+  <div class="ring">
+    <img style="--a: 0deg;"   src="https://i.pinimg.com/474x/94/c9/68/94c968831fbb1bcaa42ef5acebafe155.jpg" alt="Picture 1">
+    <img style="--a: 90deg;"  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzxfsokRsxP4JVYxH-ovPxcpHqI51vIat85p4FMvhV1PELoauuAybgqUI&s=10" alt="Picture 2">
+    <img style="--a: 180deg;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuAWH8hEGm6ocw-vj3rPdVTJec0vH7jiaDkUtSTEM8Mm3_FgadXvmZ0qLk&s=10" alt="Picture 3">
+    <img style="--a: 270deg;" src="https://www.billboard.com/wp-content/uploads/2022/10/Lil-Baby-press-credit-Kenneth-Cappello-2022-billboard-1548.jpg" alt="Picture 4">
   </div>
 </div>
 
