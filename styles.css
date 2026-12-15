@@ -1,7 +1,6 @@
-/* backgrounds */
-.page-one { background: #2b2b2b; }
-.page-two { background: #0e1a2b; }
-.page-three { background: #2a0d10; }
+/* Dark grey background */
+body {
+  background: #2b2b2b;
 }
 
 /* Moving sprinkles */
