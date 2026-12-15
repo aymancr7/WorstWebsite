@@ -61,15 +61,37 @@ p {
   100% { background-color: red; left: 0px; top: 0px; }
 }
 
-/* Song lyrics */
+/* Song lyrics*/
 #lyrics {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 340px;
+  max-width: 90vw;
   background: black;
   color: lime;
   text-align: center;
   font-family: Arial;
   padding: 15px;
-  margin-top: 20px;
-  max-width: 350px;
+  border: 3px solid cyan;
+  border-radius: 12px;
+  animation:
+    neonColors 3s linear infinite,
+    beat 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes neonColors {
+  0%   { border-color: cyan;   box-shadow: 0 0 12px cyan, 0 0 30px cyan; }
+  33%  { border-color: magenta; box-shadow: 0 0 12px magenta, 0 0 30px magenta; }
+  66%  { border-color: yellow; box-shadow: 0 0 12px yellow, 0 0 30px yellow; }
+  100% { border-color: cyan;   box-shadow: 0 0 12px cyan, 0 0 30px cyan; }
+}
+
+@keyframes beat {
+  from { scale: 1; }
+  to   { scale: 1.05; }
 }
 
 #previous, #next {
@@ -81,6 +103,12 @@ p {
   color: lime;
   font-size: 24px;
   font-weight: bold;
+  animation: textGlow 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from { text-shadow: 0 0 4px lime; }
+  to   { text-shadow: 0 0 14px lime, 0 0 28px lime; }
 }
 
 /* Picture on the right */
@@ -135,20 +163,28 @@ p {
   }
 }
 
-/* Spin the whole ring clockwise */
+/* clockwise */
 @keyframes orbit {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
 
-/* Counter-spin each phrase so the text stays upright */
+
 @keyframes keep-upright {
   from { transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(0deg); }
   to   { transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(-360deg); }
 }
 
-/* Smaller screens */
+
 @media (max-width: 900px) {
+  #lyrics {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 20px auto;
+  }
+
   .visualizer {
     position: relative;
     right: auto;
