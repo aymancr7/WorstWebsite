@@ -1,270 +1,197 @@
-<!DOCTYPE html>
-<html lang="en">
+/* Dark grey background */
+body {
+  background: #2b2b2b;
+}
 
-<!-- browser instructions -->
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Title</title>
-  <link rel="stylesheet" href="styles.css">
+/* Moving sprinkles */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #ff5fa2 2px, transparent 3px),
+    radial-gradient(circle, #5fd3ff 2px, transparent 3px),
+    radial-gradient(circle, #ffe45f 2px, transparent 3px),
+    radial-gradient(circle, #7dff6b 2px, transparent 3px);
+  background-size: 120px 120px, 170px 170px, 210px 210px, 260px 260px;
+  background-position: 0 0, 40px 60px, 90px 20px, 20px 100px;
+  animation: sprinkles 12s linear infinite;
+}
 
-  <style>
-    /* quizzzzzz */
-    #quiz {
-      position: relative;
-      z-index: 2;
-      width: 420px;
-      max-width: 90vw;
-      margin: 30px 0;
-      padding: 20px;
-      background: black;
-      border: 3px solid cyan;
-      border-radius: 12px;
-      box-shadow: 0 0 14px cyan, 0 0 30px purple;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-
-    #quiz-progress {
-      color: #aaa;
-      font-size: 16px;
-      margin: 0 0 8px;
-    }
-
-    #quiz-question {
-      color: lime;
-      font-size: 22px;
-      font-weight: bold;
-      margin: 8px 0 16px;
-    }
-
-    .answer-btn {
-      display: block;
-      width: 100%;
-      margin: 8px 0;
-      padding: 12px;
-      font-size: 18px;
-      cursor: pointer;
-      border: 2px solid white;
-      border-radius: 8px;
-      background: #222;
-      color: white;
-      transition: transform 0.15s, background 0.15s;
-    }
-
-    .answer-btn:hover {
-      background: #444;
-      transform: scale(1.04);
-    }
-
-    #quiz-result {
-      color: white;
-      font-size: 22px;
-      font-weight: bold;
-    }
-
-    #restart-btn {
-      margin-top: 14px;
-      padding: 10px 18px;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    /* dvd */
-    .bounce-pic {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 3px solid white;
-      box-shadow: 0 0 12px cyan, 0 0 24px purple;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* sparklezzzzzzz*/
-    .sparkle {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      animation: sparkleFade 0.8s ease-out forwards;
-    }
-
-    @keyframes sparkleFade {
-      from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      to   { opacity: 0; transform: translate(-50%, calc(-50% + 30px)) scale(0.2); }
-    }
-  </style>
-</head>
-
-<!-- browser view -->
-<body>
-
-<h1 class="color-box">My worst page three.</h1>
-<a href="index.html">Page one</a>
-<a href="pageTwo.html">Page two</a>
-
-<p>elit voluptas optio et omnis anim corrupti</p>
-<div class="color-box">
-  <p>anim corrupti</p>
-</div>
-
-<h2>Which song are you?</h2>
-
-<div id="quiz">
-  <p id="quiz-progress"></p>
-  <p id="quiz-question"></p>
-  <div id="quiz-answers"></div>
-  <p id="quiz-result"></p>
-  <button id="restart-btn" style="display:none;">Play again</button>
-</div>
-
-<!-- The 5 bouncing pictures -->
-<img class="bounce-pic" src="https://i.pinimg.com/736x/6c/df/b8/6cdfb87b15e3ab8891571d120a7c428c.jpg" alt="Bouncing picture 1">
-<img class="bounce-pic" src="https://i.pinimg.com/564x/a6/ed/b3/a6edb332b6dc75abe35548187b7465f0.jpg" alt="Bouncing picture 2">
-<img class="bounce-pic" src="https://i.ytimg.com/vi/P1rJ2SQgnXI/oardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLAzFugRobu_Rbp0FD0i37ZYPPcNIg" alt="Bouncing picture 3">
-<img class="bounce-pic" src="https://media.tenor.com/xVEKZUSxGC8AAAAM/smile-sorry.gif" alt="Bouncing picture 4">
-<img class="bounce-pic" src="https://i.pinimg.com/236x/8b/41/9a/8b419a9654913d1328aa719bf6dd5823.jpg" alt="Bouncing picture 5">
-
-<script>
-/* funny quiz lol */
-// "a" answers point to Song 1 (moody), "b" answers point to Song 2 (flexing)
-const questions = [
-  {
-    q: "It's late at night. What are you doing?",
-    a: "Staring at the ceiling, thinking too much",
-    b: "Out in a fresh fit with the crew"
-  },
-  {
-    q: "Pick a vibe:",
-    a: "Sad but cool",
-    b: "Rich and loud"
-  },
-  {
-    q: "Pick a color:",
-    a: "Deep purple sunset",
-    b: "Bright shiny gold"
+@keyframes sprinkles {
+  to {
+    background-position: 120px 120px, 210px 230px, 300px 230px, 280px 360px;
   }
-];
-
-let current = 0;
-let pointsA = 0;
-let pointsB = 0;
-
-const progressEl = document.getElementById("quiz-progress");
-const questionEl = document.getElementById("quiz-question");
-const answersEl = document.getElementById("quiz-answers");
-const resultEl = document.getElementById("quiz-result");
-const restartBtn = document.getElementById("restart-btn");
-
-function showQuestion() {
-  const item = questions[current];
-  progressEl.innerText = "Question " + (current + 1) + " of " + questions.length;
-  questionEl.innerText = item.q;
-  resultEl.innerText = "";
-  restartBtn.style.display = "none";
-  answersEl.innerHTML = "";
-
-  [["a", item.a], ["b", item.b]].forEach(function (choice) {
-    const btn = document.createElement("button");
-    btn.className = "answer-btn";
-    btn.innerText = choice[1];
-    btn.addEventListener("click", function () {
-      if (choice[0] === "a") pointsA++;
-      else pointsB++;
-      current++;
-      if (current < questions.length) {
-        showQuestion();
-      } else {
-        showResult();
-      }
-    });
-    answersEl.appendChild(btn);
-  });
 }
 
-function showResult() {
-  progressEl.innerText = "Done!";
-  questionEl.innerText = "";
-  answersEl.innerHTML = "";
-  resultEl.innerText = pointsA > pointsB
-    ? "You're Song 1 (Nevada): moody, deep, and a little lost."
-    : "You're Song 2: fresh, loud, and flexing.";
-  restartBtn.style.display = "inline-block";
+h1 {
+  color: blue;
+  font-size: 30px;
 }
 
-restartBtn.addEventListener("click", function () {
-  current = 0;
-  pointsA = 0;
-  pointsB = 0;
-  showQuestion();
-});
-
-showQuestion();
-
-
-/* dvd */
-const pics = Array.from(document.querySelectorAll(".bounce-pic")).map(function (el) {
-  const size = 126; // 120px picture + 3px border on each side
-  return {
-    el: el,
-    size: size,
-    x: Math.random() * (window.innerWidth - size),
-    y: Math.random() * (window.innerHeight - size),
-    vx: (Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 2.5),
-    vy: (Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 2.5)
-  };
-});
-
-function moveBouncers() {
-  const maxX = window.innerWidth;
-  const maxY = window.innerHeight;
-
-  pics.forEach(function (p) {
-    p.x += p.vx;
-    p.y += p.vy;
-
-    if (p.x <= 0) { p.x = 0; p.vx = Math.abs(p.vx); }
-    if (p.x + p.size >= maxX) { p.x = maxX - p.size; p.vx = -Math.abs(p.vx); }
-    if (p.y <= 0) { p.y = 0; p.vy = Math.abs(p.vy); }
-    if (p.y + p.size >= maxY) { p.y = maxY - p.size; p.vy = -Math.abs(p.vy); }
-
-    p.el.style.transform = "translate(" + p.x + "px, " + p.y + "px)";
-  });
-
-  requestAnimationFrame(moveBouncers);
+h2 {
+  color: white;
 }
 
-moveBouncers();
+a {
+  color: #8ab4ff;
+}
 
+p {
+  color: green;
+  font-size: 20px;
+}
 
-/* sparkle*/
-const sparkleColors = ["#ff5fa2", "#5fd3ff", "#ffe45f", "#7dff6b"];
-let lastSparkle = 0;
+/* Original website animation */
+.color-box {
+  width: 200px;
+  height: 100px;
+  background-color: red;
+  position: relative;
+  animation: myAnimation 4s infinite;
+}
 
-document.addEventListener("mousemove", function (e) {
-  const now = Date.now();
-  if (now - lastSparkle < 40) return;
-  lastSparkle = now;
+@keyframes myAnimation {
+  0%   { background-color: red; left: 0px; top: 0px; }
+  25%  { background-color: yellow; left: 200px; top: 0px; }
+  50%  { background-color: blue; left: 200px; top: 200px; }
+  75%  { background-color: green; left: 0px; top: 200px; }
+  100% { background-color: red; left: 0px; top: 0px; }
+}
 
-  const dot = document.createElement("div");
-  dot.className = "sparkle";
-  dot.style.left = e.clientX + "px";
-  dot.style.top = e.clientY + "px";
-  dot.style.background = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
-  document.body.appendChild(dot);
+/* Song lyrics (centered on screen, neon glow that pulses like a beat) */
+#lyrics {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 340px;
+  max-width: 90vw;
+  background: black;
+  color: lime;
+  text-align: center;
+  font-family: Arial;
+  padding: 15px;
+  border: 3px solid cyan;
+  border-radius: 12px;
+  animation:
+    neonColors 3s linear infinite,
+    beat 0.7s ease-in-out infinite alternate;
+}
 
-  setTimeout(function () {
-    dot.remove();
-  }, 800);
-});
-</script>
+@keyframes neonColors {
+  0%   { border-color: cyan;    box-shadow: 0 0 12px cyan, 0 0 30px cyan; }
+  33%  { border-color: magenta; box-shadow: 0 0 12px magenta, 0 0 30px magenta; }
+  66%  { border-color: yellow;  box-shadow: 0 0 12px yellow, 0 0 30px yellow; }
+  100% { border-color: cyan;    box-shadow: 0 0 12px cyan, 0 0 30px cyan; }
+}
 
-</body>
-</html>
+@keyframes beat {
+  from { scale: 1; }
+  to   { scale: 1.05; }
+}
+
+#previous, #next {
+  color: green;
+  font-size: 17px;
+}
+
+#current {
+  color: lime;
+  font-size: 24px;
+  font-weight: bold;
+  animation: textGlow 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from { text-shadow: 0 0 4px lime; }
+  to   { text-shadow: 0 0 14px lime, 0 0 28px lime; }
+}
+
+/* Picture on the right */
+.visualizer {
+  position: fixed;
+  right: 3%;
+  top: 50%;
+  width: min(48vw, 650px);
+  height: min(48vw, 650px);
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.main-picture {
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  top: 12.5%;
+  left: 12.5%;
+  object-fit: contain;
+}
+
+/* Orbiting lyrics */
+.orbit-lyrics {
+  position: absolute;
+  inset: 0;
+  animation: orbit 30s linear infinite;
+}
+
+.orbit-lyrics span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translate(var(--x), var(--y));
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-shadow: 0 0 8px cyan, 0 0 15px purple;
+  animation:
+    lyricBounce 0.7s ease-in-out infinite alternate,
+    keep-upright 30s linear infinite;
+}
+
+@keyframes lyricBounce {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 0 -15px;
+  }
+}
+
+/* Spin the whole ring clockwise */
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Counter-spin each phrase so the text stays upright */
+@keyframes keep-upright {
+  from { transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(-360deg); }
+}
+
+/* Smaller screens */
+@media (max-width: 900px) {
+  #lyrics {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 20px auto;
+  }
+
+  .visualizer {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 90vw;
+    height: 90vw;
+    margin: 40px auto;
+  }
+}
