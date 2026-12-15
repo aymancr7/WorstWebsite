@@ -1,91 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<!-- browser instructions -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Worst Website in the world by the best guy in the world</title>
+  <title>Page Title</title>
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    #game-area {
+      min-height: 340px;
+      width: 450px;
+      max-width: 100%;
+    }
+
+    #game-box {
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+    }
+
+    #game-box p {
+      color: white;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    #game-info {
+      color: white;
+      font-size: 20px;
+    }
+
+    #start-btn {
+      font-size: 18px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 
+<!-- browser view -->
 <body>
 
-<h1 class="color-box">Welcome to my worst website ever lol</h1>
-
-<a href="pageTwo.html">Page two</a>
+<h1 class="color-box">My worst page two.</h1>
+<a href="index.html">Page one</a>
 <a href="pageThree.html">Page three</a>
 
 <p>elit voluptas optio et omnis anim corrupti</p>
-
 <div class="color-box">
   <p>anim corrupti</p>
 </div>
 
-<h2>YoungBoy Music</h2>
+<h2>Catch the Box!</h2>
 
-<div id="player"></div>
+<p id="game-info">Click start, then click the moving box as many times as you can.</p>
+<button id="start-btn">Start (15 seconds)</button>
 
-<div id="lyrics">
-  <p id="previous"></p>
-  <div id="current">Press play for lyrics</div>
-  <p id="next"></p>
-</div>
-
-<div class="visualizer">
-
-  <img class="main-picture" src="https://i.imgur.com/D4rMMVK.png" alt="Nevada artwork">
-
-  <div class="orbit-lyrics">
-    <!-- PASTE YOUR OLD 8 <span> LINES HERE (the ones with --x and --y) -->
+<div id="game-area">
+  <div id="game-box" class="color-box">
+    <p>Click me!</p>
+    <p id="score">Score: 0</p>
   </div>
-
 </div>
-
-<script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
-let player;
+let score = 0;
+let timeLeft = 0;
+let timer = null;
 
-// PASTE YOUR OLD lyrics ARRAY HERE (from "let lyrics = [" to "];")
+const scoreText = document.getElementById("score");
+const info = document.getElementById("game-info");
+const startBtn = document.getElementById("start-btn");
+const box = document.getElementById("game-box");
 
-function onYouTubeIframeAPIReady() {
-  player = new YT.Player('player', {
-    height: '200',
-    width: '300',
-    videoId: 'DD3Z_vK3VEo',
-    playerVars: {
-      controls: 1
-    },
-    events: {
-      onReady: function() {
-        setInterval(updateLyrics, 200);
-      }
+startBtn.addEventListener("click", function () {
+  score = 0;
+  timeLeft = 15;
+  scoreText.innerText = "Score: 0";
+  info.innerText = "Time left: " + timeLeft;
+  startBtn.disabled = true;
+
+  clearInterval(timer);
+  timer = setInterval(function () {
+    timeLeft--;
+    info.innerText = "Time left: " + timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      info.innerText = "Time's up! You got " + score + " points.";
+      startBtn.disabled = false;
+      startBtn.innerText = "Play again";
     }
-  });
-}
+  }, 1000);
+});
 
-function updateLyrics() {
-  if (!player || !player.getCurrentTime) return;
-
-  let time = player.getCurrentTime();
-  let index = -1;
-
-  for (let i = 0; i < lyrics.length; i++) {
-    if (time >= lyrics[i][0]) {
-      index = i;
-    }
+box.addEventListener("click", function () {
+  if (timeLeft > 0) {
+    score++;
+    scoreText.innerText = "Score: " + score;
   }
-
-  document.getElementById("previous").innerText =
-    index > 0 ? lyrics[index - 1][1] : "";
-
-  document.getElementById("current").innerText =
-    index >= 0 ? lyrics[index][1] : "Waiting for lyrics...";
-
-  document.getElementById("next").innerText =
-    index >= 0 && index < lyrics.length - 1
-      ? lyrics[index + 1][1] : "";
-}
+});
 </script>
 
 </body>
