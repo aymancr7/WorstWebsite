@@ -1,9 +1,7 @@
-/* Dark grey background */
-body {
-.page-one { background: #2b2b2b; }
-.page-two { background: #0e1a2b; }
-.page-three { background: #2a0d10; }
-}
+/* Page backgrounds */
+body.page-one { background: #2b2b2b; }
+body.page-two { background: #0e1a2b; }
+body.page-three { background: #2a0d10; }
 
 /* Moving sprinkles */
 body::before {
