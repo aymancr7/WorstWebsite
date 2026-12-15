@@ -1,47 +1,107 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <!-- browser instructions -->
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Page Title</title>
-
   <link rel="stylesheet" href="styles.css">
 
+  <style>
+    #game-area {
+      min-height: 340px;
+      width: 450px;
+      max-width: 100%;
+    }
+
+    #game-box {
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+    }
+
+    #game-box p {
+      color: white;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    #game-info {
+      color: white;
+      font-size: 20px;
+    }
+
+    #start-btn {
+      font-size: 18px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 
-  
-
 <!-- browser view -->
-
 <body>
 
- 
-
 <h1 class="color-box">My worst page two.</h1>
-
-  <a href= "index.html">Page one</a>
-
-  <a href= "pageThree.html">Page three</a>
-
- 
+<a href="index.html">Page one</a>
+<a href="pageThree.html">Page three</a>
 
 <p>elit voluptas optio et omnis anim corrupti</p>
+<div class="color-box">
+  <p>anim corrupti</p>
+</div>
 
-  <div class="color-box">
+<h2>Catch the Box!</h2>
 
-    <p>anim corrupti</p>
+<p id="game-info">Click start, then click the moving box as many times as you can.</p>
+<button id="start-btn">Start (15 seconds)</button>
 
+<div id="game-area">
+  <div id="game-box" class="color-box">
+    <p>Click me!</p>
+    <p id="score">Score: 0</p>
   </div>
+</div>
 
- 
+<script>
+let score = 0;
+let timeLeft = 0;
+let timer = null;
+
+const scoreText = document.getElementById("score");
+const info = document.getElementById("game-info");
+const startBtn = document.getElementById("start-btn");
+const box = document.getElementById("game-box");
+
+startBtn.addEventListener("click", function () {
+  score = 0;
+  timeLeft = 15;
+  scoreText.innerText = "Score: 0";
+  info.innerText = "Time left: " + timeLeft;
+  startBtn.disabled = true;
+
+  clearInterval(timer);
+  timer = setInterval(function () {
+    timeLeft--;
+    info.innerText = "Time left: " + timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      info.innerText = "Time's up! You got " + score + " points.";
+      startBtn.disabled = false;
+      startBtn.innerText = "Play again";
+    }
+  }, 1000);
+});
+
+box.addEventListener("click", function () {
+  if (timeLeft > 0) {
+    score++;
+    scoreText.innerText = "Score: " + score;
+  }
+});
+</script>
 
 </body>
-
 </html>
