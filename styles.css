@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,113 +9,96 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    #game-area {
-      min-height: 340px;
-      width: 450px;
-      max-width: 100%;
-    }
-
-    #game-box {
-      cursor: pointer;
-      user-select: none;
+    /* quizzzzzz */
+    #quiz {
+      position: relative;
+      z-index: 2;
+      width: 420px;
+      max-width: 90vw;
+      margin: 30px 0;
+      padding: 20px;
+      background: black;
+      border: 3px solid cyan;
+      border-radius: 12px;
+      box-shadow: 0 0 14px cyan, 0 0 30px purple;
+      font-family: Arial, sans-serif;
       text-align: center;
     }
 
-    #game-box p {
-      color: white;
+    #quiz-progress {
+      color: #aaa;
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    #quiz-question {
+      color: lime;
+      font-size: 22px;
       font-weight: bold;
+      margin: 8px 0 16px;
+    }
+
+    .answer-btn {
+      display: block;
+      width: 100%;
       margin: 8px 0;
-    }
-
-    #game-info {
-      color: white;
-      font-size: 20px;
-    }
-
-    #start-btn {
+      padding: 12px;
       font-size: 18px;
-      padding: 8px 16px;
+      cursor: pointer;
+      border: 2px solid white;
+      border-radius: 8px;
+      background: #222;
+      color: white;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .answer-btn:hover {
+      background: #444;
+      transform: scale(1.04);
+    }
+
+    #quiz-result {
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    #restart-btn {
+      margin-top: 14px;
+      padding: 10px 18px;
+      font-size: 18px;
       cursor: pointer;
     }
 
-    /* Spinning pictures */
-    .ring-wrap {
-      width: 100%;
-      overflow: hidden;
-      margin-top: 40px;
-    }
-
-    .ring {
-      position: relative;
-      width: 560px;
-      height: 560px;
-      margin: 0 auto;
-      animation: ringSpin 25s linear infinite;
-    }
-
-    .ring img {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 130px;
-      height: 130px;
+    /* dvd */
+    .bounce-pic {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 120px;
+      height: 120px;
       object-fit: cover;
       border-radius: 14px;
       border: 3px solid white;
       box-shadow: 0 0 12px cyan, 0 0 24px purple;
-      transform: translate(-50%, -50%) rotate(var(--a)) translateY(-210px) rotate(calc(var(--a) * -1));
-      animation: picUpright 25s linear infinite;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    @keyframes ringSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(-360deg); }
+    /* sparklezzzzzzz*/
+    .sparkle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      animation: sparkleFade 0.8s ease-out forwards;
     }
 
-    @keyframes picUpright {
-      from {
-        transform: translate(-50%, -50%) rotate(var(--a)) translateY(-210px) rotate(calc(var(--a) * -1));
-      }
-      to {
-        transform: translate(-50%, -50%) rotate(var(--a)) translateY(-210px) rotate(calc(var(--a) * -1 + 360deg));
-      }
-    }
-
-    @media (max-width: 600px) {
-      .ring {
-        transform-origin: center;
-        scale: 0.6;
-        margin: -110px auto;
-      }
-    }
-
-    /* Second song lyrics */
-    #lyrics2 {
-      width: 340px;
-      max-width: 90vw;
-      background: black;
-      color: lime;
-      text-align: center;
-      font-family: Arial;
-      padding: 15px;
-      border: 3px solid cyan;
-      border-radius: 12px;
-      margin: 20px auto;
-      animation:
-        neonColors 3s linear infinite,
-        beat 0.7s ease-in-out infinite alternate;
-    }
-
-    #previous2, #next2 {
-      color: green;
-      font-size: 17px;
-    }
-
-    #current2 {
-      color: lime;
-      font-size: 24px;
-      font-weight: bold;
-      animation: textGlow 1.4s ease-in-out infinite alternate;
+    @keyframes sparkleFade {
+      from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      to   { opacity: 0; transform: translate(-50%, calc(-50% + 30px)) scale(0.2); }
     }
   </style>
 </head>
@@ -124,283 +106,164 @@
 <!-- browser view -->
 <body>
 
-<h1 class="color-box">My worst page two.</h1>
+<h1 class="color-box">My worst page three.</h1>
 <a href="index.html">Page one</a>
-<a href="pageThree.html">Page three</a>
+<a href="pageTwo.html">Page two</a>
 
 <p>elit voluptas optio et omnis anim corrupti</p>
-
 <div class="color-box">
   <p>anim corrupti</p>
 </div>
 
-<h2>Catch the Box!</h2>
+<h2>Which song are you?</h2>
 
-<p id="game-info">Click start, then click the moving box as many times as you can.</p>
-<button id="start-btn">Start (15 seconds)</button>
-
-<div id="game-area">
-  <div id="game-box" class="color-box">
-    <p>Click me!</p>
-    <p id="score">Score: 0</p>
-  </div>
+<div id="quiz">
+  <p id="quiz-progress"></p>
+  <p id="quiz-question"></p>
+  <div id="quiz-answers"></div>
+  <p id="quiz-result"></p>
+  <button id="restart-btn" style="display:none;">Play again</button>
 </div>
 
-<h2>YoungBoy Music</h2>
-
-<div id="player"></div>
-
-<div id="lyrics">
-  <p id="previous"></p>
-  <div id="current">Press play for lyrics</div>
-  <p id="next"></p>
-</div>
-
-<h2>Second Song</h2>
-
-<div id="player2"></div>
-
-<div id="lyrics2">
-  <p id="previous2"></p>
-  <div id="current2">Press play for lyrics</div>
-  <p id="next2"></p>
-</div>
-
-<div class="ring-wrap">
-  <div class="ring">
-    <img style="--a: 0deg;" src="https://i.pinimg.com/474x/94/c9/68/94c968831fbb1bcaa42ef5acebafe155.jpg" alt="Picture 1">
-    <img style="--a: 90deg;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzxfsokRsxP4JVYxH-ovPxcpHqI51vIat85p4FMvhV1PELoauuAybgqUI&s=10" alt="Picture 2">
-    <img style="--a: 180deg;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuAWH8hEGm6ocw-vj3rPdVTJec0vH7jiaDkUtSTEM8Mm3_FgadXvmZ0qLk&s=10" alt="Picture 3">
-    <img style="--a: 270deg;" src="https://www.billboard.com/wp-content/uploads/2022/10/Lil-Baby-press-credit-Kenneth-Cappello-2022-billboard-1548.jpg" alt="Picture 4">
-  </div>
-</div>
-
-<script src="https://www.youtube.com/iframe_api"></script>
+<!-- The 5 bouncing pictures -->
+<img class="bounce-pic" src="https://i.pinimg.com/736x/6c/df/b8/6cdfb87b15e3ab8891571d120a7c428c.jpg" alt="Bouncing picture 1">
+<img class="bounce-pic" src="https://i.pinimg.com/564x/a6/ed/b3/a6edb332b6dc75abe35548187b7465f0.jpg" alt="Bouncing picture 2">
+<img class="bounce-pic" src="https://i.ytimg.com/vi/P1rJ2SQgnXI/oardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLAzFugRobu_Rbp0FD0i37ZYPPcNIg" alt="Bouncing picture 3">
+<img class="bounce-pic" src="https://media.tenor.com/xVEKZUSxGC8AAAAM/smile-sorry.gif" alt="Bouncing picture 4">
+<img class="bounce-pic" src="https://i.pinimg.com/236x/8b/41/9a/8b419a9654913d1328aa719bf6dd5823.jpg" alt="Bouncing picture 5">
 
 <script>
-let score = 0;
-let timeLeft = 0;
-let timer = null;
-
-const scoreText = document.getElementById("score");
-const info = document.getElementById("game-info");
-const startBtn = document.getElementById("start-btn");
-const box = document.getElementById("game-box");
-
-startBtn.addEventListener("click", function () {
-  score = 0;
-  timeLeft = 15;
-  scoreText.innerText = "Score: 0";
-  info.innerText = "Time left: " + timeLeft;
-  startBtn.disabled = true;
-
-  clearInterval(timer);
-
-  timer = setInterval(function () {
-    timeLeft--;
-    info.innerText = "Time left: " + timeLeft;
-
-    if (timeLeft <= 0) {
-      clearInterval(timer);
-      info.innerText = "Time's up! You got " + score + " points.";
-      startBtn.disabled = false;
-      startBtn.innerText = "Play again";
-    }
-  }, 1000);
-});
-
-box.addEventListener("click", function () {
-  if (timeLeft > 0) {
-    score++;
-    scoreText.innerText = "Score: " + score;
+/* funny quiz lol */
+// "a" answers point to Song 1 (moody), "b" answers point to Song 2 (flexing)
+const questions = [
+  {
+    q: "It's late at night. What are you doing?",
+    a: "Staring at the ceiling, thinking too much",
+    b: "Out in a fresh fit with the crew"
+  },
+  {
+    q: "Pick a vibe:",
+    a: "Sad but cool",
+    b: "Rich and loud"
+  },
+  {
+    q: "Pick a color:",
+    a: "Deep purple sunset",
+    b: "Bright shiny gold"
   }
-});
-
-
-/* FIRST SONG */
-
-let player;
-
-let lyrics = [
-  [13.71, "N***as dyin', fallin' stars through the night"],
-  [16.96, "And I been thinkin' 'bout you every night"],
-  [20.28, "If you happy, I know that I should be alright"],
-  [23.72, "'Cause this tragic and I can't seem for to decide"],
-  [26.43, "And I think I just, I should leave, I just"],
-  [28.89, "Should I leave it 'lone? I"],
-  [32.60, "Should I try or just? I can't lie, I just"],
-  [36.37, "I be wantin' for to cry"],
-  [39.23, "But I'm caught up with these hoes, they gon' follow"],
-  [41.70, "Ballin' like a baller blocker"],
-  [43.79, "Every time I catch my feelings, lock 'em in a bottle"],
-  [46.95, "And you probably find my heart somewhere lost in Nevada"],
-  [51.59, "Don't know who I want, you the one I want, oh"],
-  [55.68, "Never said I don't, that's that money talk, oh"],
-  [58.80, "Drunker than a skunk, it go down in the room"],
-  [61.96, "Choppas in the trunk, baby, this that slime tune"],
-  [65.25, "But I need your love like right now, baby, ooh"],
-  [68.52, "I'm not on no drugs, not right now, it's the truth"],
-  [71.71, "I apologize for you lookin' like a fool"],
-  [74.99, "I can't hold you right now, so I been holdin' on my tool"],
-  [78.14, "I don't want my ex, I don't want no bitch I had"],
-  [81.61, "I just want a chance, hopefully I make you glad"],
-  [84.73, "If you turn me down, tell the truth, I just might spazz"],
-  [87.97, "If who around laugh, I just probably bust they ass"],
-  [91.18, "And I think I just, I should leave, I just"],
-  [94.66, "Should I leave it 'lone? I"],
-  [97.88, "Should I try or just? I can't lie, I just"],
-  [101.29, "I be wantin' for to cry"],
-  [104.12, "But I'm caught up with these hoes, they gon' follow"],
-  [106.57, "Ballin' like a baller blocker"],
-  [108.68, "Every time I catch my feelings, lock 'em in a bottle"],
-  [111.79, "And you probably find my heart somewhere lost in Nevada"]
 ];
 
+let current = 0;
+let pointsA = 0;
+let pointsB = 0;
 
-/* SECOND SONG */
+const progressEl = document.getElementById("quiz-progress");
+const questionEl = document.getElementById("quiz-question");
+const answersEl = document.getElementById("quiz-answers");
+const resultEl = document.getElementById("quiz-result");
+const restartBtn = document.getElementById("restart-btn");
 
-let player2;
+function showQuestion() {
+  const item = questions[current];
+  progressEl.innerText = "Question " + (current + 1) + " of " + questions.length;
+  questionEl.innerText = item.q;
+  resultEl.innerText = "";
+  restartBtn.style.display = "none";
+  answersEl.innerHTML = "";
 
-let lyrics2 = [
-  [2.61, "Okay, I'm dead fresh, Carlton (Dead fresh)"],
-  [5.21, "Bottega cardigan, Virgin Mary flower scent (Yeah)"],
-  [8.42, "Yeah, I pull up fresh as hell, every one of us got M's (Yeah, M-M)"],
-  [11.52, "Bitch talkin' 'bout Xan-Xan', ho, get out my ear (Yeah, bitch)"],
-  [14.37, "Money coming in, I put my nanny in Chanel"],
-  [17.15, "Made it out the slum, I got my granny pushing a Maybach"],
-  [20.02, "If I lose it all, is you gon' hold it down for real?"],
-  [23.22, "Hold up, hold up, this beat came from Pharrell (Yeah)"],
-  [25.61, "First of all, I am not a trick, lil' bitty bitch, but I'll boss you up"],
-  [29.15, "I like when she post a picture in some shit I bought for her (I bought that)"],
-  [31.95, "Pack out, rock out shows around the globe, I got my offers up (I want that)"],
-  [34.80, "Fashion shows want me front row, I'm bringin' my coffee cup (Excuse me)"],
-  [37.60, "Tryna make all my greats outweigh my goods, I hope my heart don't bust (Bust)"],
-  [40.60, "You look way better with my skin, your boyfriend's an eyesore (Ew)"],
-  [44.90, "Really came from nothing (Yeah)"],
-  [46.29, "Living in a hotel with my sisters and my mama (Thuggin')"],
-  [49.01, "First Black man to do it where I'm from, I'm like Obama (No cap)"],
-  [51.95, "Motorcade through traffic when I'm in the town"],
-  [53.99, "Dope-boy swag forever, I went Evisus off the Pelle (Pelle)"],
-  [56.79, "I got diamond songs, rock Air Force 1s, earrings like Nelly"],
-  [59.49, "She had tried to play, I hit her biggest opp, I'm petty (I'm petty)"],
-  [62.37, "Country boy, I got four hundred bands inside a Chevy (Chevy)"],
-  [65.04, "I'm dead fresh, Carlton (Dead fresh)"],
-  [67.23, "Bottega cardigan, Virgin Mary flower scent (Yeah)"],
-  [70.53, "Yeah, I pull up fresh as hell, every one of us got M's (Yeah, M-M)"],
-  [73.68, "Bitch talkin' 'bout Xan-Xan', ho, get out my ear (Yeah, bitch)"],
-  [76.48, "Money coming in, I put my nanny in Chanel"],
-  [79.25, "Made it out the slum, I got my granny pushing a Maybach"],
-  [82.13, "If I lose it all, is you gon' hold it down for real?"],
-  [85.33, "Hold up, hold up, this beat came from Pharrell (Yeah)"],
-  [88.18, "442, geek up the motor, this a old school summer (Skrrt)"],
-  [91.01, "Inside looking like some crème brûlée, the leather soft as butter (Butter)"],
-  [93.78, "Raise my right hand up to God and tell a lie and tell your honor ('Bout my brother)"],
-  [96.63, "I got rich, but every day I wake up looking for a come up"],
-  [99.08, "Louis Vuitton don, jacket cost a dub, yeah"],
-  [101.86, "Don Julio, turn up the club (Yeah, yeah)"],
-  [104.74, "I done cut her off, she's tryna pop out with a scrub (She crazy)"],
-  [107.59, "I'm putting on that stuff, Chrome Heart on the Uggs (Yeah, yeah)"],
-  [110.39, "I invest my money in the streets and watch it double"],
-  [113.16, "Million for the lawyer fees, don't care 'bout getting in trouble"],
-  [115.86, "I been that, fine shit in my section"],
-  [118.19, "I be making my watches match my car, I'm really flexing"],
-  [120.74, "I'm steppin', I'm—"],
-  [121.53, "I'm dead fresh, Carlton (Dead fresh)"],
-  [123.76, "Bottega cardigan, Virgin Mary flower scent (Yeah)"],
-  [127.01, "Yeah, I pull up fresh as hell, every one of us got M's (Yeah, M-M)"],
-  [129.98, "Bitch talkin' 'bout Xan-Xan', ho, get out my ear (Yeah, bitch)"],
-  [132.87, "Money coming in, I put my nanny in Chanel"],
-  [135.81, "Made it out the slum, I got my granny pushing a Maybach"],
-  [138.56, "If I lose it all, is you gon' hold it down for real?"],
-  [141.71, "Hold up, hold up, this beat came from Pharrell (Yeah)"]
-];
-
-
-/* YOUTUBE PLAYERS */
-
-function onYouTubeIframeAPIReady() {
-
-  player = new YT.Player('player', {
-    height: '200',
-    width: '300',
-    videoId: 'DD3Z_vK3VEo',
-    playerVars: {
-      controls: 1
-    },
-    events: {
-      onReady: function() {
-        setInterval(updateLyrics, 200);
+  [["a", item.a], ["b", item.b]].forEach(function (choice) {
+    const btn = document.createElement("button");
+    btn.className = "answer-btn";
+    btn.innerText = choice[1];
+    btn.addEventListener("click", function () {
+      if (choice[0] === "a") pointsA++;
+      else pointsB++;
+      current++;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
       }
-    }
-  });
-
-  player2 = new YT.Player('player2', {
-    height: '200',
-    width: '300',
-    videoId: 'PXxbEfhtDiM',
-    playerVars: {
-      controls: 1
-    },
-    events: {
-      onReady: function() {
-        setInterval(updateLyrics2, 200);
-      }
-    }
+    });
+    answersEl.appendChild(btn);
   });
 }
 
-
-/* FIRST SONG LYRICS */
-
-function updateLyrics() {
-  if (!player || !player.getCurrentTime) return;
-
-  let time = player.getCurrentTime();
-  let index = -1;
-
-  for (let i = 0; i < lyrics.length; i++) {
-    if (time >= lyrics[i][0]) {
-      index = i;
-    }
-  }
-
-  document.getElementById("previous").innerText =
-    index > 0 ? lyrics[index - 1][1] : "";
-
-  document.getElementById("current").innerText =
-    index >= 0 ? lyrics[index][1] : "Waiting for lyrics...";
-
-  document.getElementById("next").innerText =
-    index >= 0 && index < lyrics.length - 1
-      ? lyrics[index + 1][1] : "";
+function showResult() {
+  progressEl.innerText = "Done!";
+  questionEl.innerText = "";
+  answersEl.innerHTML = "";
+  resultEl.innerText = pointsA > pointsB
+    ? "You're Song 1 (Nevada): moody, deep, and a little lost."
+    : "You're Song 2: fresh, loud, and flexing.";
+  restartBtn.style.display = "inline-block";
 }
 
+restartBtn.addEventListener("click", function () {
+  current = 0;
+  pointsA = 0;
+  pointsB = 0;
+  showQuestion();
+});
 
-/* SECOND SONG LYRICS */
+showQuestion();
 
-function updateLyrics2() {
-  if (!player2 || !player2.getCurrentTime) return;
 
-  let time = player2.getCurrentTime();
-  let index = -1;
+/* dvd */
+const pics = Array.from(document.querySelectorAll(".bounce-pic")).map(function (el) {
+  const size = 126; // 120px picture + 3px border on each side
+  return {
+    el: el,
+    size: size,
+    x: Math.random() * (window.innerWidth - size),
+    y: Math.random() * (window.innerHeight - size),
+    vx: (Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 2.5),
+    vy: (Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 2.5)
+  };
+});
 
-  for (let i = 0; i < lyrics2.length; i++) {
-    if (time >= lyrics2[i][0]) {
-      index = i;
-    }
-  }
+function moveBouncers() {
+  const maxX = window.innerWidth;
+  const maxY = window.innerHeight;
 
-  document.getElementById("previous2").innerText =
-    index > 0 ? lyrics2[index - 1][1] : "";
+  pics.forEach(function (p) {
+    p.x += p.vx;
+    p.y += p.vy;
 
-  document.getElementById("current2").innerText =
-    index >= 0 ? lyrics2[index][1] : "Waiting for lyrics...";
+    if (p.x <= 0) { p.x = 0; p.vx = Math.abs(p.vx); }
+    if (p.x + p.size >= maxX) { p.x = maxX - p.size; p.vx = -Math.abs(p.vx); }
+    if (p.y <= 0) { p.y = 0; p.vy = Math.abs(p.vy); }
+    if (p.y + p.size >= maxY) { p.y = maxY - p.size; p.vy = -Math.abs(p.vy); }
 
-  document.getElementById("next2").innerText =
-    index >= 0 && index < lyrics2.length - 1
-      ? lyrics2[index + 1][1] : "";
+    p.el.style.transform = "translate(" + p.x + "px, " + p.y + "px)";
+  });
+
+  requestAnimationFrame(moveBouncers);
 }
 
+moveBouncers();
+
+
+/* sparkle*/
+const sparkleColors = ["#ff5fa2", "#5fd3ff", "#ffe45f", "#7dff6b"];
+let lastSparkle = 0;
+
+document.addEventListener("mousemove", function (e) {
+  const now = Date.now();
+  if (now - lastSparkle < 40) return;
+  lastSparkle = now;
+
+  const dot = document.createElement("div");
+  dot.className = "sparkle";
+  dot.style.left = e.clientX + "px";
+  dot.style.top = e.clientY + "px";
+  dot.style.background = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+  document.body.appendChild(dot);
+
+  setTimeout(function () {
+    dot.remove();
+  }, 800);
+});
 </script>
 
 </body>
