@@ -1,106 +1,125 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
-<!-- browser instructions -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Title</title>
+  <title>Worst Website in the world by the best guy in the world</title>
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    #game-area {
-      min-height: 340px;
-      width: 450px;
-      max-width: 100%;
-    }
-
-    #game-box {
-      cursor: pointer;
-      user-select: none;
-      text-align: center;
-    }
-
-    #game-box p {
-      color: white;
-      font-weight: bold;
-      margin: 8px 0;
-    }
-
-    #game-info {
-      color: white;
-      font-size: 20px;
-    }
-
-    #start-btn {
-      font-size: 18px;
-      padding: 8px 16px;
-      cursor: pointer;
-    }
-  </style>
 </head>
 
-<!-- browser view -->
 <body>
 
-<h1 class="color-box">My worst page two.</h1>
-<a href="index.html">Page one</a>
+<h1 class="color-box">Welcome to my worst website ever lol</h1>
+
+<a href="pageTwo.html">Page two</a>
 <a href="pageThree.html">Page three</a>
 
 <p>elit voluptas optio et omnis anim corrupti</p>
+
 <div class="color-box">
   <p>anim corrupti</p>
 </div>
 
-<h2>Catch the Box!</h2>
+<h2>YoungBoy Music</h2>
 
-<p id="game-info">Click start, then click the moving box as many times as you can.</p>
-<button id="start-btn">Start (15 seconds)</button>
+<div id="player"></div>
 
-<div id="game-area">
-  <div id="game-box" class="color-box">
-    <p>Click me!</p>
-    <p id="score">Score: 0</p>
-  </div>
+<div id="lyrics">
+  <p id="previous"></p>
+  <div id="current">Press play for lyrics</div>
+  <p id="next"></p>
 </div>
 
+<div class="visualizer">
+
+  <img class="main-picture" src="https://i.imgur.com/D4rMMVK.png" alt="Nevada artwork">
+
+  <div class="orbit-lyrics">
+
+  </div>
+
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
 <script>
-let score = 0;
-let timeLeft = 0;
-let timer = null;
+let player;
 
-const scoreText = document.getElementById("score");
-const info = document.getElementById("game-info");
-const startBtn = document.getElementById("start-btn");
-const box = document.getElementById("game-box");
+let lyrics = [
+  [13.71, "N***as dyin', fallin' stars through the night"],
+  [16.96, "And I been thinkin' 'bout you every night"],
+  [20.28, "If you happy, I know that I should be alright"],
+  [23.72, "'Cause this tragic and I can't seem for to decide"],
+  [26.43, "And I think I just, I should leave, I just"],
+  [28.89, "Should I leave it 'lone? I"],
+  [32.60, "Should I try or just? I can't lie, I just"],
+  [36.37, "I be wantin' for to cry"],
+  [39.23, "But I'm caught up with these hoes, they gon' follow"],
+  [41.70, "Ballin' like a baller blocker"],
+  [43.79, "Every time I catch my feelings, lock 'em in a bottle"],
+  [46.95, "And you probably find my heart somewhere lost in Nevada"],
+  [51.59, "Don't know who I want, you the one I want, oh"],
+  [55.68, "Never said I don't, that's that money talk, oh"],
+  [58.80, "Drunker than a skunk, it go down in the room"],
+  [61.96, "Choppas in the trunk, baby, this that slime tune"],
+  [65.25, "But I need your love like right now, baby, ooh"],
+  [68.52, "I'm not on no drugs, not right now, it's the truth"],
+  [71.71, "I apologize for you lookin' like a fool"],
+  [74.99, "I can't hold you right now, so I been holdin' on my tool"],
+  [78.14, "I don't want my ex, I don't want no bitch I had"],
+  [81.61, "I just want a chance, hopefully I make you glad"],
+  [84.73, "If you turn me down, tell the truth, I just might spazz"],
+  [87.97, "If who around laugh, I just probably bust they ass"],
+  [91.18, "And I think I just, I should leave, I just"],
+  [94.66, "Should I leave it 'lone? I"],
+  [97.88, "Should I try or just? I can't lie, I just"],
+  [101.29, "I be wantin' for to cry"],
+  [104.12, "But I'm caught up with these hoes, they gon' follow"],
+  [106.57, "Ballin' like a baller blocker"],
+  [108.68, "Every time I catch my feelings, lock 'em in a bottle"],
+  [111.79, "And you probably find my heart somewhere lost in Nevada"]
+];
 
-startBtn.addEventListener("click", function () {
-  score = 0;
-  timeLeft = 15;
-  scoreText.innerText = "Score: 0";
-  info.innerText = "Time left: " + timeLeft;
-  startBtn.disabled = true;
-
-  clearInterval(timer);
-  timer = setInterval(function () {
-    timeLeft--;
-    info.innerText = "Time left: " + timeLeft;
-
-    if (timeLeft <= 0) {
-      clearInterval(timer);
-      info.innerText = "Time's up! You got " + score + " points.";
-      startBtn.disabled = false;
-      startBtn.innerText = "Play again";
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player', {
+    height: '200',
+    width: '300',
+    videoId: 'DD3Z_vK3VEo',
+    playerVars: {
+      controls: 1
+    },
+    events: {
+      onReady: function() {
+        setInterval(updateLyrics, 200);
+      }
     }
-  }, 1000);
-});
+  });
+}
 
-box.addEventListener("click", function () {
-  if (timeLeft > 0) {
-    score++;
-    scoreText.innerText = "Score: " + score;
+function updateLyrics() {
+  if (!player || !player.getCurrentTime) return;
+
+  let time = player.getCurrentTime();
+  let index = -1;
+
+  for (let i = 0; i < lyrics.length; i++) {
+    if (time >= lyrics[i][0]) {
+      index = i;
+    }
   }
-});
+
+  document.getElementById("previous").innerText =
+    index > 0 ? lyrics[index - 1][1] : "";
+
+  document.getElementById("current").innerText =
+    index >= 0 ? lyrics[index][1] : "Waiting for lyrics...";
+
+  document.getElementById("next").innerText =
+    index >= 0 && index < lyrics.length - 1
+      ? lyrics[index + 1][1] : "";
+}
 </script>
 
 </body>
