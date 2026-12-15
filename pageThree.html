@@ -100,6 +100,97 @@
       from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
       to   { opacity: 0; transform: translate(-50%, calc(-50% + 30px)) scale(0.2); }
     }
+
+    /* mask off */
+    #maskoff {
+      position: relative;
+      z-index: 2;
+      width: 560px;
+      max-width: 92vw;
+      margin: 30px 0;
+      padding: 18px;
+      background: black;
+      border: 3px solid cyan;
+      border-radius: 12px;
+      box-shadow: 0 0 14px cyan, 0 0 30px purple;
+      font-family: Arial, sans-serif;
+    }
+
+    #player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    #player-wrap iframe,
+    #yt-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    #lyrics-tools {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0 8px;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    #lyrics-tools button {
+      cursor: pointer;
+      background: #222;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+
+    #lyrics-tools button:hover {
+      background: #444;
+    }
+
+    #lyrics {
+      height: 260px;
+      overflow-y: auto;
+      text-align: center;
+      padding: 10px 6px;
+      scroll-behavior: smooth;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .lyric-line {
+      color: #777;
+      font-size: 17px;
+      line-height: 1.5;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .lyric-line:hover {
+      color: #ccc;
+    }
+
+    .lyric-line.gap {
+      padding: 0;
+      line-height: 0.6;
+      font-size: 10px;
+    }
+
+    .lyric-line.active {
+      color: lime;
+      font-weight: bold;
+      transform: scale(1.06);
+      text-shadow: 0 0 10px lime;
+    }
   </style>
 </head>
 
@@ -124,6 +215,21 @@
   <p id="quiz-result"></p>
   <button id="restart-btn" style="display:none;">Play again</button>
 </div>
+
+<h2>Mask Off — Future</h2>
+
+<section id="maskoff">
+  <div id="player-wrap"><div id="yt-player"></div></div>
+
+  <div id="lyrics-tools">
+    <button id="lyr-back" title="Shift lyrics earlier">−0.3s</button>
+    <span id="lyr-offset-label">offset 0.0s</span>
+    <button id="lyr-fwd" title="Shift lyrics later">+0.3s</button>
+    <button id="lyr-reset">reset</button>
+  </div>
+
+  <div id="lyrics" aria-live="polite"></div>
+</section>
 
 <!-- pics -->
 <img class="bounce-pic" src="https://i.pinimg.com/736x/6c/df/b8/6cdfb87b15e3ab8891571d120a7c428c.jpg" alt="Bouncing picture 1">
@@ -264,6 +370,170 @@ document.addEventListener("mousemove", function (e) {
     dot.remove();
   }, 800);
 });
+
+
+/* mask off lyrics */
+(function () {
+  const VIDEO_ID = "hGsnX_t1yKw";
+
+  const LRC = `[00:13.15]Percocet, molly, Percocets
+[00:16.32]Percocet, molly, Percocets
+[00:19.52]Rep the set, gotta rep the set
+[00:22.71]Chase a check, never chase a bitch
+[00:25.93]Mask on, fuck it, mask off
+[00:29.10]Mask on, fuck it, mask off
+[00:32.29]Percocet, molly, Percocets
+[00:35.50]Chase a check, never chase a bitch
+[00:38.72]
+[00:38.73]Two cups, toast up with the gang
+[00:41.71]From food stamps to a whole 'nother domain
+[00:45.14]Out the bottom, I'm a living proof
+[00:48.17]Ain't compromising, half a million on the coupe
+[00:51.50]Drug houses looking like Peru
+[00:54.75]Graduated, I was overdue
+[00:57.96]Pink molly, I can barely move
+[01:01.12]Ask about me, I'm gon' bust a move
+[01:04.34]Rick James, thirty-three chains
+[01:07.55]Ocean air, cruising Biscayne
+[01:10.71]Top off, that's a liability
+[01:13.91]Hit the gas, boosting my adrenaline
+[01:17.10]
+[01:17.11]Percocet, molly, Percocets
+[01:20.33]Percocet, molly, Percocets
+[01:23.46]Rep the set, gotta rep the set
+[01:26.67]Chase a check, never chase a bitch
+[01:29.88]Mask on, fuck it, mask off
+[01:33.15]Mask on, fuck it, mask off
+[01:36.29]Percocet, molly, Percocets
+[01:39.51]Chase a check, never chase a bitch
+[01:42.84]
+[01:42.86]Ford or Maybach, I drive anything
+[01:45.96]Buy my Range, make 'em go insane
+[01:48.51]
+[01:48.78]Cold chills, prison cells
+[01:54.91]
+[01:55.29]My guillotine, drank promethazine
+[01:58.68]TEC and beams, go to those extremes
+[02:01.95]Parliament, calamari Wednesday
+[02:04.97]Parlay in Vegas, we was in attendance
+[02:08.16]Before the business, Theodore lenses
+[02:11.57]More prescriptions, focus on the mission
+[02:14.79]Intermission, never take a break
+[02:17.84]Switch states, touch down, foreign plates
+[02:21.17]
+[02:21.18]Ain't no way, ain't no fucking way
+[02:24.20]We call the play, we didn't come to play
+[02:27.55]Rob the bank, we gon' rob the game
+[02:30.59]They gang, we gang
+[02:32.25]But they are not the same
+[02:33.89]
+[02:33.92]Percocet, molly, Percocets
+[02:37.11]Percocet, molly, Percocets
+[02:40.31]Rep the set, gotta rep the set
+[02:43.46]Chase a check, never chase a bitch
+[02:46.70]
+[02:46.74]Mask on, fuck it, mask off
+[02:49.90]Mask on, fuck it, mask off
+[02:53.13]Percocet, molly, Percocet
+[02:56.33]Chase a check, never chase a bitch
+[02:59.51]Mask on, fuck it, mask off
+[03:02.68]Mask on, fuck it, mask off
+[03:05.88]Mask on, fuck it, mask off
+[03:09.06]Gas gone, never nod off
+[03:11.68]
+[03:11.91]Cold chills, prison cells
+[03:18.30]Cold chills, prison cells
+[03:23.80]`;
+
+  const lyricsEl = document.getElementById("lyrics");
+  const labelEl = document.getElementById("lyr-offset-label");
+
+  const lines = [];
+  LRC.split("\n").forEach(function (raw) {
+    const m = raw.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);
+    if (!m) return;
+    lines.push({
+      t: parseInt(m[1], 10) * 60 + parseFloat(m[2]),
+      text: m[3].trim()
+    });
+  });
+  lines.sort(function (a, b) { return a.t - b.t; });
+
+  let player = null;
+  let offset = 0;
+  let activeIndex = -1;
+
+  const nodes = lines.map(function (line, i) {
+    const d = document.createElement("div");
+    d.className = "lyric-line" + (line.text ? "" : " gap");
+    d.textContent = line.text || "\u00A0";
+    d.addEventListener("click", function () {
+      if (player && player.seekTo) {
+        player.seekTo(Math.max(0, line.t - offset), true);
+      }
+    });
+    lyricsEl.appendChild(d);
+    return d;
+  });
+
+  function setActive(i) {
+    if (i === activeIndex) return;
+    if (activeIndex > -1) nodes[activeIndex].classList.remove("active");
+    activeIndex = i;
+    if (i > -1) {
+      nodes[i].classList.add("active");
+      const target = nodes[i].offsetTop - lyricsEl.clientHeight / 2 + nodes[i].offsetHeight / 2;
+      lyricsEl.scrollTo({ top: target, behavior: "smooth" });
+    }
+  }
+
+  function sync() {
+    if (!player || typeof player.getCurrentTime !== "function") return;
+    const t = player.getCurrentTime() + offset;
+    let idx = -1;
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].t <= t) idx = i;
+      else break;
+    }
+    setActive(idx);
+  }
+
+  function setOffset(v) {
+    offset = v;
+    labelEl.textContent = "offset " + offset.toFixed(1) + "s";
+    sync();
+  }
+
+  document.getElementById("lyr-back").addEventListener("click", function () { setOffset(offset - 0.3); });
+  document.getElementById("lyr-fwd").addEventListener("click", function () { setOffset(offset + 0.3); });
+  document.getElementById("lyr-reset").addEventListener("click", function () { setOffset(0); });
+
+  window.onYouTubeIframeAPIReady = function () {
+    const vars = { rel: 0, modestbranding: 1, playsinline: 1 };
+    if (window.location.origin && window.location.origin !== "null") {
+      vars.origin = window.location.origin;
+    }
+    player = new YT.Player("yt-player", {
+      videoId: VIDEO_ID,
+      playerVars: vars,
+      events: {
+        onReady: function () { setInterval(sync, 120); }
+      }
+    });
+  };
+
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  setTimeout(function () {
+    if (!player) {
+      document.getElementById("player-wrap").innerHTML =
+        '<iframe src="https://www.youtube.com/embed/' + VIDEO_ID +
+        '?rel=0" title="Mask Off" allowfullscreen></iframe>';
+    }
+  }, 6000);
+})();
 </script>
 
 </body>
